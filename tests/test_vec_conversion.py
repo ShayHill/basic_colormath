@@ -10,6 +10,8 @@
 
 import numpy as np
 
+from basic_colormath import hsl_to_rgb, hsv_to_rgb
+
 from basic_colormath.conversion import (
     float_tuple_to_8bit_int_tuple,
     hex_to_rgb,
@@ -158,3 +160,15 @@ class TestFloatsToUint8:
             r, g, b = map(float, floats[ixs])
             uint8 = float_tuple_to_8bit_int_tuple((r, g, b))
             np.testing.assert_array_almost_equal(uint8s[ixs], uint8)
+
+
+def test_hsl_hsv_hue_wrap_matches_scalar() -> None:
+    hues = np.array([0, 60, 120, 180, 240, 300, 360, -60, 420, 720])
+    hsls = np.stack((hues, np.full_like(hues, 100), np.full_like(hues, 50)), -1)
+    hsvs = np.stack((hues, np.full_like(hues, 100), np.full_like(hues, 100)), -1)
+    np.testing.assert_allclose(
+        hsls_to_rgb(hsls), [hsl_to_rgb(tuple(hsl)) for hsl in hsls], atol=1e-10
+    )
+    np.testing.assert_allclose(
+        hsvs_to_rgb(hsvs), [hsv_to_rgb(tuple(hsv)) for hsv in hsvs], atol=1e-10
+    )
