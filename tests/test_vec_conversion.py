@@ -11,7 +11,6 @@
 import numpy as np
 
 from basic_colormath import hsl_to_rgb, hsv_to_rgb
-
 from basic_colormath.conversion import (
     float_tuple_to_8bit_int_tuple,
     hex_to_rgb,
